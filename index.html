@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><title>GÜNDEM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364c;--muted:#9aabc0;--text:#f4f7fb;--accent:#6ea8ff;--gold:#f3c56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#203a61 0,transparent 40%),var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:820px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:27px;font-weight:800;letter-spacing:2px}.brand span{color:var(--accent)}.date{color:var(--muted);font-size:12px;text-align:right}
+.hero{margin:22px 0 18px;padding:20px;border:1px solid #314866;border-radius:22px;background:linear-gradient(130deg,#1b3557,#142238 70%)}.eyebrow{color:#a9caff;font-size:11px;letter-spacing:1.5px;font-weight:700}.hero h1{font-size:25px;line-height:1.2;margin:8px 0}.hero p{color:#b8c7da;font-size:13px;margin:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 13px;border-radius:12px;font:600 12px inherit}.btn.active{background:#24436b;border-color:#588bd0}
+.notice{font-size:12px;color:var(--muted);padding:12px 14px;background:#111c2b;border:1px solid var(--line);border-radius:13px;margin-bottom:16px}
+h2{font-size:17px;margin:24px 0 12px}.section{margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:center}.section-head small{color:var(--muted)}
+.story{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #1f2d40}.story img{width:104px;height:82px;object-fit:cover;border-radius:11px;background:#1d2b3e}.story h3{font-size:14px;line-height:1.35;margin:2px 0 7px}.story p{font-size:11px;color:var(--muted);margin:0}.story a{color:inherit;text-decoration:none}.source{color:#8bb8ff;font-weight:700}.empty{color:var(--muted);font-size:13px;padding:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.tile b{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.tile strong{font-size:15px}
+.footer{color:#71839a;font-size:11px;text-align:center;margin:30px 0 10px}
+@media(min-width:600px){main{padding-top:32px}.story{grid-template-columns:140px 1fr}.story img{width:140px;height:96px}.story h3{font-size:16px}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand">GÜN<span>DEM</span></div><div class="date" id="today"></div></header>
+<section class="hero"><div class="eyebrow">GÜNÜN ÖZETİ</div><h1>Türkiye ve dünyadan öne çıkanlar</h1><p>AA · DHA · Reuters · ANKA kaynaklarından haber akışı</p></section>
+<div class="toolbar"><button class="btn active" data-range="today">Bugün</button><button class="btn" data-range="yesterday">Dün</button><button class="btn" id="refresh">↻ Yenile</button></div>
+<div class="notice" id="status">Haber akışı yükleniyor. Kaynak ve yayın saati haber bağlantısında kontrol edilmelidir.</div>
+<div id="news"></div>
+<h2>Piyasalar</h2><div class="grid"><a class="tile" href="https://www.google.com/finance/quote/USD-TRY" target="_blank"><b>DOLAR / TL</b><strong>Canlı veriyi aç ↗</strong></a><a class="tile" href="https://www.google.com/finance/quote/XAU-TRY" target="_blank"><b>GRAM ALTIN</b><strong>Canlı veriyi aç ↗</strong></a><a class="tile" href="https://www.google.com/finance/quote/EUR-TRY" target="_blank"><b>EURO / TL</b><strong>Canlı veriyi aç ↗</strong></a><a class="tile" href="https://www.google.com/finance/quote/BIST:XU100" target="_blank"><b>BIST 100</b><strong>Canlı veriyi aç ↗</strong></a></div>
+<h2>Tarihte Bugün</h2><div class="tile" id="history"><b>14 Aralık</b><span>Günün tarihî olayları için güvenilir kaynak bağlantısı hazırlanıyor.</span></div>
+<h2>Günün Sözü</h2><div class="tile"><strong>“Gerçeği aramak, onu bulmaktan daha değerlidir.”</strong><p style="color:var(--muted);font-size:12px">— GÜNDEM</p></div>
+<div class="footer">GÜNDEM · Bağımsız haber takip arayüzü<br>Haber içerikleri ilgili yayıncıların kaynaklarına aittir.</div>
+</main>
+<script>
+const feeds=[{name:"Anadolu Ajansı",q:"site:aa.com.tr Türkiye OR dünya"},{name:"DHA",q:"site:dha.com.tr Türkiye OR dünya"},{name:"Reuters",q:"site:reuters.com/world OR site:reuters.com/business"},{name:"ANKA",q:"site:ankaajansi.com.tr Türkiye"}];
+let range="today";
+const el=(id)=>document.getElementById(id);
+function dateStr(d){return d.toISOString().slice(0,10)}
+function bounds(){const n=new Date(),start=new Date(n);if(range==="yesterday")start.setDate(start.getDate()-1);start.setHours(0,0,0,0);const end=new Date(start);if(range==="today")end.setTime(n.getTime());else end.setHours(23,59,59,999);return {start,end}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function load(){el("status").textContent="Kaynak akışları alınıyor…";el("news").innerHTML="";
+const {start,end}=bounds();let html="",count=0;
+for(const f of feeds){try{const url="https://news.google.com/rss/search?q="+encodeURIComponent(f.q)+"&hl=tr&gl=TR&ceid=TR:tr";const proxy="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(url);const res=await fetch(proxy);if(!res.ok)throw Error("Akış yanıt vermedi");const data=await res.json();const items=(data.items||[]).filter(x=>{const d=new Date(x.pubDate);return d>=start&&d<=end}).slice(0,8);html+='<section class="section"><div class="section-head"><h2>'+esc(f.name)+'</h2><small>'+items.length+' haber</small></div>';
+if(!items.length)html+='<div class="empty">Bu tarih aralığında haber bulunamadı.</div>';
+for(const x of items){const title=x.title||"Başlıksız haber";const link=x.link||"#";const img=x.thumbnail||x.enclosure?.link||"";const pub=new Date(x.pubDate);html+='<article class="story">'+(img?'<a href="'+esc(link)+'" target="_blank"><img src="'+esc(img)+'" loading="lazy" alt=""></a>':'<div class="tile">HABER</div>')+'<div><h3><a href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(title)+'</a></h3><p><span class="source">'+esc(f.name)+'</span> · '+(isNaN(pub)?'Yayın saati yok':pub.toLocaleString("tr-TR"))+'</p></div></article>';count++}html+='</section>'}catch(e){html+='<section class="section"><h2>'+esc(f.name)+'</h2><div class="empty">Bu kaynağa şu an ulaşılamadı.</div></section>'}}
+el("news").innerHTML=html;el("status").textContent=count+" haber listelendi. RSS arama sonuçları eksik veya gecikmeli olabilir; doğrulama için haber başlığına dokunarak yayıncı sayfasını aç.";
+}
+document.querySelectorAll("[data-range]").forEach(b=>b.addEventListener("click",()=>{range=b.dataset.range;document.querySelectorAll("[data-range]").forEach(x=>x.classList.toggle("active",x===b));load()}));
+el("refresh").addEventListener("click",load);el("today").textContent=new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});el("history").querySelector("b").textContent=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long"});load();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
